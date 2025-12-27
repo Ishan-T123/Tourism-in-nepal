@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Odyssey - Trekking Adventures in the Himalayas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-logo">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-mountain"></i>
+                        <span>Nepal Odyssey</span>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="destinations.html" class="nav-link">Destinations <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="trekking.html">Trekking Regions</a></li>
+                            <li><a href="destinations.html">Popular Destinations</a></li>
+                            <li><a href="adventure.html">Adventure Sports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="packages.html" class="nav-link">Packages <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="packages.html">All Packages</a></li>
+                            <li><a href="ebc.html">Everest Base Camp</a></li>
+                            <li><a href="abc.html">Annapurna Base Camp</a></li>
+                            <li><a href="langtang.html">Langtang Valley</a></li>
+                            <li><a href="customtrip.html">Custom Trip</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="guides.html" class="nav-link">Guides</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="blog.html" class="nav-link">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="gallery.html" class="nav-link">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="hamburger">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-slider" id="heroSlider">
+            <div class="slide active">
+                <div class="slide-content">
+                    <h1 class="hero-title">Discover the Majesty of Nepal</h1>
+                    <p class="hero-subtitle">Experience the world's highest peaks, ancient cultures, and breathtaking landscapes</p>
+                    <div class="hero-buttons">
+                        <a href="packages.html" class="btn btn-primary">Explore Treks</a>
+                        <a href="customtrip.html" class="btn btn-secondary">Custom Trip</a>
+                    </div>
+                </div>
+                <div class="slide-image" style="background-image: url('images/hero-everest.jpg');"></div>
+            </div>
+            <div class="slide">
+                <div class="slide-content">
+                    <h1 class="hero-title">Annapurna Sanctuary Trek</h1>
+                    <p class="hero-subtitle">Journey to the heart of the Himalayas through lush forests and traditional villages</p>
+                    <div class="hero-buttons">
+                        <a href="abc.html" class="btn btn-primary">View Details</a>
+                        <a href="packages.html" class="btn btn-secondary">All Packages</a>
+                    </div>
+                </div>
+                <div class="slide-image" style="background-image: url('images/hero-annapurna.jpg');"></div>
+            </div>
+            <div class="slide">
+                <div class="slide-content">
+                    <h1 class="hero-title">Cultural Heritage of Kathmandu</h1>
+                    <p class="hero-subtitle">Explore ancient temples, palaces, and vibrant markets in the capital city</p>
+                    <div class="hero-buttons">
+                        <a href="ktm.html" class="btn btn-primary">City Tours</a>
+                        <a href="destinations.html" class="btn btn-secondary">More Destinations</a>
+                    </div>
+                </div>
+                <div class="slide-image" style="background-image: url('images/hero-kathmandu.jpg');"></div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <button class="slider-btn prev" id="prevSlide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next" id="nextSlide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="slider-dots" id="sliderDots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <h2 class="section-title">Find Your Perfect Trek</h2>
+                <div class="search-box">
+                    <input type="text" id="trekSearch" placeholder="Search treks, destinations, regions...">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="filter-options">
+                    <div class="filter-group">
+                        <label for="regionFilter">Region</label>
+                        <select id="regionFilter">
+                            <option value="all">All Regions</option>
+                            <option value="everest">Everest Region</option>
+                            <option value="annapurna">Annapurna Region</option>
+                            <option value="langtang">Langtang Region</option>
+                            <option value="mustang">Mustang Region</option>
+                            <option value="manaslu">Manaslu Region</option>
+                            <option value="kanchenjunga">Kanchenjunga Region</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="difficultyFilter">Difficulty</label>
+                        <select id="difficultyFilter">
+                            <option value="all">All Levels</option>
+                            <option value="easy">Easy</option>
+                            <option value="moderate">Moderate</option>
+                            <option value="challenging">Challenging</option>
+                            <option value="strenuous">Strenuous</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="durationFilter">Duration</label>
+                        <select id="durationFilter">
+                            <option value="all">Any Duration</option>
+                            <option value="1-7">1-7 Days</option>
+                            <option value="8-14">8-14 Days</option>
+                            <option value="15-21">15-21 Days</option>
+                            <option value="22+">22+ Days</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="priceFilter">Max Price</label>
+                        <select id="priceFilter">
+                            <option value="all">Any Price</option>
+                            <option value="500">Under $500</option>
+                            <option value="1000">Under $1000</option>
+                            <option value="1500">Under $1500</option>
+                            <option value="2000">Under $2000</option>
+                            <option value="2500+">$2500+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="seasonFilter">Best Season</label>
+                        <select id="seasonFilter">
+                            <option value="all">All Seasons</option>
+                            <option value="spring">Spring (Mar-May)</option>
+                            <option value="autumn">Autumn (Sep-Nov)</option>
+                            <option value="winter">Winter (Dec-Feb)</option>
+                            <option value="summer">Summer (Jun-Aug)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+                    <button id="resetFilters" class="btn btn-secondary">Reset</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-treks">
+        <div class="container">
+            <h2 class="section-title">Featured Treks</h2>
+            <p class="section-subtitle">Our most popular Himalayan adventures</p>
+            <div class="treks-grid" id="treksGrid">
+            </div>
+            <div class="view-all">
+                <a href="packages.html" class="btn btn-outline">View All Treks</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Destinations Section -->
+    <section class="popular" id="destination">
+        <div class="container">
+            <p class="section-subtitle">Uncover place</p>
+            <h2 class="section-title">Popular Destinations</h2>
+            <p class="section-text">
+                From the world's highest peaks to ancient cultural sites, Nepal offers diverse destinations that will captivate every traveler. Explore these iconic locations that showcase the natural beauty and rich heritage of the Himalayas.
+            </p>
+            <ul class="popular-list">
+                <li>
+                    <div class="popular-card">
+                        <figure class="card-img">
+                            <img src="images/popular-1.jpg" alt="Everest Base Camp, Nepal" loading="lazy">
+                        </figure>
+                        <div class="card-content">
+                            <div class="card-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="card-subtitle">
+                                <a href="ebc.html">Everest Region</a>
+                            </p>
+                            <h3 class="card-title">
+                                <a href="ebc.html">Everest Base Camp</a>
+                            </h3>
+                            <p class="card-text">
+                                Trek to the foot of the world's highest mountain through Sherpa villages and breathtaking landscapes.
+                            </p>
+                            <a href="ebc.html" class="btn btn-outline read-more">Read More</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="popular-card">
+                        <figure class="card-img">
+                            <img src="images/popular-2.jpg" alt="Annapurna Circuit, Nepal" loading="lazy">
+                        </figure>
+                        <div class="card-content">
+                            <div class="card-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p class="card-subtitle">
+                                <a href="abc.html">Annapurna Region</a>
+                            </p>
+                            <h3 class="card-title">
+                                <a href="abc.html">Annapurna Circuit</a>
+                            </h3>
+                            <p class="card-text">
+                                Experience diverse landscapes from subtropical forests to high mountain passes on this classic trek.
+                            </p>
+                            <a href="abc.html" class="btn btn-outline read-more">Read More</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="popular-card">
+                        <figure class="card-img">
+                            <img src="images/popular-3.jpg" alt="Patan Durbar Square, Nepal" loading="lazy">
+                        </figure>
+                        <div class="card-content">
+                            <div class="card-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="card-subtitle">
+                                <a href="ktm.html">Kathmandu Valley</a>
+                            </p>
+                            <h3 class="card-title">
+                                <a href="ktm.html">Patan Durbar Square</a>
+                            </h3>
+                            <p class="card-text">
+                                Explore ancient temples, palaces, and intricate woodwork in this UNESCO World Heritage Site.
+                            </p>
+                            <a href="ktm.html" class="btn btn-outline read-more">Read More</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div class="view-all">
+                <a href="destinations.html" class="btn btn-primary">More Destinations</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title">Why Choose Nepal Odyssey</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Expert Local Guides</h3>
+                    <p>Our guides are certified professionals with extensive knowledge of Himalayan trails and local culture.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Sustainable Tourism</h3>
+                    <p>We're committed to eco-friendly practices and supporting local communities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Premium Experience</h3>
+                    <p>From comfortable teahouses to quality equipment, we ensure your comfort and safety.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Our team is available round the clock to assist you before, during, and after your trek.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <p class="section-subtitle">Photo Gallery</p>
+            <h2 class="section-title">Photo's From Travellers</h2>
+            <p class="section-text">
+                Get inspired by stunning photographs captured by fellow travelers during their Himalayan adventures. These images showcase the breathtaking beauty and unique experiences that await you in Nepal.
+            </p>
+            <ul class="gallery-list">
+                <li class="gallery-item">
+                    <figure class="gallery-image">
+                        <img src="images/gallery-1.jpg" alt="Mountain sunrise view">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Everest Sunrise</h3>
+                                <p>View from Kala Patthar</p>
+                            </div>
+                        </div>
+                    </figure>
+                </li>
+                <li class="gallery-item">
+                    <figure class="gallery-image">
+                        <img src="images/gallery-2.jpg" alt="Traditional Nepali village">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Mountain Village</h3>
+                                <p>Traditional Sherpa settlement</p>
+                            </div>
+                        </div>
+                    </figure>
+                </li>
+                <li class="gallery-item">
+                    <figure class="gallery-image">
+                        <img src="images/gallery-3.jpg" alt="Himalayan landscape">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Annapurna Range</h3>
+                                <p>View from Poon Hill</p>
+                            </div>
+                        </div>
+                    </figure>
+                </li>
+                <li class="gallery-item">
+                    <figure class="gallery-image">
+                        <img src="images/gallery-4.jpg" alt="Buddhist monastery">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Tengboche Monastery</h3>
+                                <p>Spiritual heart of Khumbu</p>
+                            </div>
+                        </div>
+                    </figure>
+                </li>
+                <li class="gallery-item">
+                    <figure class="gallery-image">
+                        <img src="images/gallery-5.jpg" alt="Himalayan river">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Trishuli River</h3>
+                                <p>White water rafting adventure</p>
+                            </div>
+                        </div>
+                    </figure>
+                </li>
+            </ul>
+            <div class="view-all">
+                <a href="gallery.html" class="btn btn-primary">View Full Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Travelers Say</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial active">
+                    <div class="testimonial-content">
+                        <p>"The Everest Base Camp trek with Nepal Odyssey was the experience of a lifetime. Our guide was knowledgeable, the scenery breathtaking, and everything was perfectly organized."</p>
+                        <div class="testimonial-author">
+                            <img src="images/client1.jpg" alt="Sarah Johnson">
+                            <div class="author-info">
+                                <h4>Sarah Johnson</h4>
+                                <span>Everest Base Camp Trek</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"I did the Annapurna Circuit with Nepal Odyssey and was blown away by the professionalism of the team. They took care of every detail, allowing me to fully immerse in the beauty of Nepal."</p>
+                        <div class="testimonial-author">
+                            <img src="images/client2.jpg" alt="Michael Chen">
+                            <div class="author-info">
+                                <h4>Michael Chen</h4>
+                                <span>Annapurna Circuit Trek</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"As a solo female traveler, safety was my top priority. Nepal Odyssey provided an exceptional guide who made me feel secure while showing me the hidden gems of the Langtang Valley."</p>
+                        <div class="testimonial-author">
+                            <img src="images/client3.jpg" alt="Emma Wilson">
+                            <div class="author-info">
+                                <h4>Emma Wilson</h4>
+                                <span>Langtang Valley Trek</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-controls">
+                <button class="testimonial-btn prev" id="prevTestimonial">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="testimonial-btn next" id="nextTestimonial">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated on Nepal Treks</h2>
+                <p>Subscribe to our newsletter for trekking tips, special offers, and new routes</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <a href="index.html" class="logo">
+                            <i class="fas fa-mountain"></i>
+                            <span>Nepal Odyssey</span>
+                        </a>
+                    </div>
+                    <p>Your trusted partner for unforgettable Himalayan adventures since 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="trekking.html">Trekking</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Popular Treks</h3>
+                    <ul>
+                        <li><a href="ebc.html">Everest Base Camp</a></li>
+                        <li><a href="abc.html">Annapurna Base Camp</a></li>
+                        <li><a href="langtang.html">Langtang Valley</a></li>
+                        <li><a href="mardi.html">Mardi Himal</a></li>
+                        <li><a href="upmustang.html">Upper Mustang</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Thamel, Kathmandu, Nepal</li>
+                        <li><i class="fas fa-phone"></i> +977 1 1234567</li>
+                        <li><i class="fas fa-envelope"></i> info@nepalodyssey.com</li>
+                        <li><i class="fas fa-clock"></i> Sun-Fri: 9AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Nepal Odyssey. All rights reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

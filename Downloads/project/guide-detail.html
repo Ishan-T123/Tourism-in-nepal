@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Profile - Nepal Odyssey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #10b981;
+            --accent: #f97316;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .logo i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin: 0 1rem;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .guide-profile-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 120px 0 60px;
+            margin-top: 80px;
+        }
+        
+        .guide-profile-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        
+        .guide-image-large {
+            width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .guide-basic-info {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .guide-name {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .guide-specialty {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        
+        .guide-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .guide-stat {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+        }
+        
+        .guide-stat i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .languages-section {
+            margin: 1.5rem 0;
+        }
+        
+        .languages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .language-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .guide-detail-section {
+            padding: 3rem 0;
+        }
+        
+        .guide-detail-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .guide-detail-content h2 {
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .guide-detail-content h3 {
+            color: var(--dark);
+            margin: 1.5rem 0 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .guide-detail-content p {
+            margin-bottom: 1rem;
+            color: #64748b;
+        }
+        
+        .guide-detail-content ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        
+        .guide-detail-content li {
+            margin-bottom: 0.5rem;
+            color: #64748b;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 2rem 0;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .related-guides {
+            padding: 2rem 0 5rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            color: var(--dark);
+        }
+        
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .related-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .related-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .related-content {
+            padding: 1rem;
+        }
+        
+        .related-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .guide-profile-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .guide-name {
+                font-size: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-mountain"></i>
+                    <span>Nepal Odyssey</span>
+                </a>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="destinations.html" class="nav-link">Destinations</a></li>
+                    <li class="nav-item"><a href="packages.html" class="nav-link">Packages</a></li>
+                    <li class="nav-item"><a href="guides.html" class="nav-link active">Guides</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="guide-profile-header">
+        <div class="container">
+            <div class="guide-profile-content">
+                <div>
+                    <div class="guide-image-large" id="guideImage"></div>
+                </div>
+                <div class="guide-basic-info">
+                    <h1 class="guide-name" id="guideName">Guide Name</h1>
+                    <p class="guide-specialty" id="guideSpecialty">Specialty</p>
+                    
+                    <div class="guide-stats">
+                        <div class="guide-stat">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span id="guideExperience">Experience</span>
+                        </div>
+                        <div class="guide-stat">
+                            <i class="fas fa-hiking"></i>
+                            <span id="guideExpeditions">Expeditions</span>
+                        </div>
+                        <div class="guide-stat">
+                            <i class="fas fa-star"></i>
+                            <span id="guideRating">Rating</span>
+                        </div>
+                    </div>
+                    
+                    <div class="languages-section">
+                        <h3>Languages Spoken</h3>
+                        <div class="languages" id="guideLanguages">
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn" onclick="window.location.href='contact.html'">Book This Guide</button>
+                        <button class="btn btn-outline" onclick="window.location.href='guides.html'">View All Guides</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guide-detail-section">
+        <div class="container">
+            <div class="guide-detail-content" id="guideContent">
+            </div>
+        </div>
+    </section>
+
+    <section class="related-guides">
+        <div class="container">
+            <h2 class="section-title">Other Expert Guides</h2>
+            <div class="related-grid" id="relatedGuides">
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 Nepal Odyssey. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const guides = [
+            {
+                id: 1,
+                name: "Bhaskar Malla",
+                specialty: "Everest Region Specialist",
+                region: "everest",
+                experience: "15+ Years",
+                expeditions: "60+ Expeditions",
+                rating: "4.9/5",
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGd1aWRlfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+                excerpt: "UIAA certified guide with extensive experience in high-altitude trekking and mountaineering in the Everest region.",
+                fullContent: `
+                    <h2>Bhaskar Malla - Everest Region Specialist</h2>
+                    <p>Bhaskar is one of our most experienced guides, with over 15 years of professional guiding in the Everest region. His deep knowledge of the Khumbu Valley and strong relationships with local communities make him an invaluable asset to any expedition.</p>
+                    
+                    <h3>Professional Background</h3>
+                    <p>Bhaskar began his career as a porter in 2008 and quickly advanced to become a certified mountain guide. He holds advanced certifications in:</p>
+                    <ul>
+                        <li>UIAA/IFMGA Mountain Guide Certification</li>
+                        <li>Wilderness First Responder (WFR)</li>
+                        <li>High Altitude Medicine Certificate</li>
+                        <li>Advanced Rock Climbing Instructor</li>
+                    </ul>
+                    
+                    <h3>Notable Expeditions</h3>
+                    <p>Bhaskar has led over 60 successful expeditions, including:</p>
+                    <ul>
+                        <li>15 Everest Base Camp treks annually</li>
+                        <li>8 Three Passes trek expeditions</li>
+                        <li>5 Island Peak climbing expeditions</li>
+                        <li>3 Everest summit expeditions as assistant guide</li>
+                    </ul>
+                    
+                    <h3>Special Skills</h3>
+                    <ul>
+                        <li>Expert in high-altitude acclimatization strategies</li>
+                        <li>Fluent in local Sherpa dialects and customs</li>
+                        <li>Advanced emergency response training</li>
+                        <li>Mountain photography and storytelling</li>
+                    </ul>
+                    
+                    <h3>Client Testimonials</h3>
+                    <p>"Bhaskar's knowledge of the Everest region is incredible. He made us feel safe and comfortable throughout our trek while sharing fascinating insights about Sherpa culture." - Sarah J.</p>
+                    <p>"His attention to detail and personalized approach made our Everest Base Camp trek the experience of a lifetime." - Michael T.</p>
+                `,
+                languages: ["English", "Nepali", "Hindi", "Sherpa"],
+                certifications: ["UIAA Certified", "Wilderness First Responder", "High Altitude Medicine"]
+            },
+            {
+                id: 2,
+                name: "Rixan Subedi",
+                specialty: "Annapurna Circuit Expert",
+                region: "annapurna",
+                experience: "12+ Years",
+                expeditions: "80+ Treks",
+                rating: "4.8/5",
+                image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGd1aWRlfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+                excerpt: "Specialized in cultural tours and tea house treks in the Annapurna region with extensive knowledge of local traditions.",
+                fullContent: `
+                    <h2>Rixan Subedi - Annapurna Circuit Expert</h2>
+                    <p>Rixan brings a unique blend of cultural expertise and mountaineering skills to his guiding. With 12 years of experience, he has become one of our most requested guides for the Annapurna Circuit and surrounding regions.</p>
+                    
+                    <h3>Professional Background</h3>
+                    <p>Rixan grew up in the Annapurna region and has an intimate knowledge of its trails, villages, and people. His qualifications include:</p>
+                    <ul>
+                        <li>Nepal Government Licensed Trekking Guide</li>
+                        <li>Cultural Heritage Guide Certification</li>
+                        <li>Wilderness First Aid Certified</li>
+                        <li>Naturalist and Wildlife Interpretation Training</li>
+                    </ul>
+                    
+                    <h3>Notable Expeditions</h3>
+                    <p>Rixan's extensive experience includes:</p>
+                    <ul>
+                        <li>45+ Annapurna Circuit treks</li>
+                        <li>25+ Annapurna Base Camp expeditions</li>
+                        <li>15+ Mardi Himal treks</li>
+                        <li>10+ Upper Mustang cultural tours</li>
+                    </ul>
+                    
+                    <h3>Cultural Expertise</h3>
+                    <p>Rixan specializes in cultural interpretation and can provide deep insights into:</p>
+                    <ul>
+                        <li>Gurung and Thakali traditions</li>
+                        <li>Buddhist monastery history and practices</li>
+                        <li>Local flora and fauna identification</li>
+                        <li>Traditional Nepali cuisine and customs</li>
+                    </ul>
+                    
+                    <h3>Special Skills</h3>
+                    <ul>
+                        <li>Fluent in multiple local dialects</li>
+                        <li>Expert in sustainable tourism practices</li>
+                        <li>Photography guidance for landscape shots</li>
+                        <li>Custom itinerary planning</li>
+                    </ul>
+                    
+                    <h3>Client Testimonials</h3>
+                    <p>"Rixan's knowledge of Annapurna's culture and nature made our trek incredibly enriching. He went above and beyond to ensure we had an authentic experience." - Emma L.</p>
+                    <p>"His passion for the mountains is contagious, and his stories brought the landscape to life in ways we never expected." - David K.</p>
+                `,
+                languages: ["English", "Nepali", "Gurung", "Japanese", "Hindi"],
+                certifications: ["Cultural Heritage Guide", "Wilderness First Aid", "Naturalist Guide"]
+            },
+            {
+                id: 3,
+                name: "Kushal Shrestha",
+                specialty: "Langtang Valley & Advanced Treks",
+                region: "langtang",
+                experience: "10+ Years",
+                expeditions: "50+ Expeditions",
+                rating: "4.9/5",
+                image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fG1hbGUlMjBndWlkZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+                excerpt: "Wildlife enthusiast and photography guide with deep knowledge of Langtang National Park and advanced trekking routes.",
+                fullContent: `
+                    <h2>Kushal Shrestha - Langtang Valley & Advanced Treks Specialist</h2>
+                    <p>Kushal combines technical mountaineering skills with a naturalist's eye for detail. His expertise in the Langtang region and advanced trekking routes makes him ideal for adventurous travelers seeking challenging experiences.</p>
+                    
+                    <h3>Professional Background</h3>
+                    <p>Kushal's diverse background includes both technical mountaineering and environmental conservation. His certifications include:</p>
+                    <ul>
+                        <li>Advanced Mountaineering Course (NMA)</li>
+                        <li>Wildlife Conservation and Tracking Certification</li>
+                        <li>Advanced Wilderness First Responder</li>
+                        <li>Professional Photography Guide</li>
+                    </ul>
+                    
+                    <h3>Notable Expeditions</h3>
+                    <p>Kushal has led numerous challenging expeditions:</p>
+                    <ul>
+                        <li>20+ Langtang Valley treks</li>
+                        <li>15+ Gosainkunda Lake expeditions</li>
+                        <li>8+ Manaslu Circuit treks</li>
+                        <li>5+ Kanchenjunga Base Camp expeditions</li>
+                        <li>3+ Dhaulagiri Circuit treks</li>
+                    </ul>
+                    
+                    <h3>Technical Expertise</h3>
+                    <p>Kushal specializes in advanced trekking routes requiring technical skills:</p>
+                    <ul>
+                        <li>High-altitude glacier travel</li>
+                        <li>Basic rock climbing techniques</li>
+                        <li>Emergency shelter construction</li>
+                        <li>Advanced navigation and route finding</li>
+                    </ul>
+                    
+                    <h3>Wildlife and Photography</h3>
+                    <p>As an avid wildlife enthusiast and photographer, Kushal can help you:</p>
+                    <ul>
+                        <li>Identify rare Himalayan wildlife</li>
+                        <li>Capture stunning landscape photography</li>
+                        <li>Track and observe snow leopards (seasonal)</li>
+                        <li>Document cultural encounters respectfully</li>
+                    </ul>
+                    
+                    <h3>Special Skills</h3>
+                    <ul>
+                        <li>Advanced emergency medical response</li>
+                        <li>Multi-lingual communication</li>
+                        <li>Environmental conservation advocacy</li>
+                        <li>Custom expedition planning</li>
+                    </ul>
+                    
+                    <h3>Client Testimonials</h3>
+                    <p>"Kushal's technical skills and environmental knowledge made our Langtang trek both safe and incredibly educational. His photography tips were an added bonus!" - Jennifer M.</p>
+                    <p>"We felt completely secure on challenging routes with Kushal. His calm demeanor and extensive experience were reassuring throughout our expedition." - Robert C.</p>
+                `,
+                languages: ["English", "Nepali", "German", "Hindi", "Tamang"],
+                certifications: ["Advanced Mountaineering", "Wildlife Conservation", "Wilderness First Responder"]
+            }
+        ];
+
+        function loadGuideProfile() {
+            const guideData = JSON.parse(sessionStorage.getItem('currentGuide'));
+            
+            if (guideData) {
+                document.title = `${guideData.name} - Nepal Odyssey`;
+                
+                document.getElementById('guideName').textContent = guideData.name;
+                document.getElementById('guideSpecialty').textContent = guideData.specialty;
+                document.getElementById('guideExperience').textContent = guideData.experience;
+                document.getElementById('guideExpeditions').textContent = guideData.expeditions;
+                document.getElementById('guideRating').textContent = guideData.rating;
+                
+                document.getElementById('guideImage').style.backgroundImage = `url('${guideData.image}')`;
+                
+                const languagesContainer = document.getElementById('guideLanguages');
+                languagesContainer.innerHTML = '';
+                guideData.languages.forEach(lang => {
+                    const langTag = document.createElement('span');
+                    langTag.className = 'language-tag';
+                    langTag.textContent = lang;
+                    languagesContainer.appendChild(langTag);
+                });
+                
+                document.getElementById('guideContent').innerHTML = guideData.fullContent;
+                
+                loadRelatedGuides(guideData.id, guideData.region);
+            } else {
+                window.location.href = 'guides.html';
+            }
+        }
+
+        function loadRelatedGuides(currentGuideId, region) {
+            const relatedGuides = guides
+                .filter(guide => guide.id !== currentGuideId)
+                .slice(0, 2);
+            
+            const relatedGrid = document.getElementById('relatedGuides');
+            
+            if (relatedGuides.length > 0) {
+                relatedGuides.forEach(guide => {
+                    const relatedCard = document.createElement('div');
+                    relatedCard.className = 'related-card';
+                    relatedCard.innerHTML = `
+                        <div class="related-image" style="background-image: url('${guide.image}')"></div>
+                        <div class="related-content">
+                            <h3 class="related-name">${guide.name}</h3>
+                            <p>${guide.specialty}</p>
+                            <p><strong>Experience:</strong> ${guide.experience}</p>
+                            <button class="btn" style="margin: 1rem 0 0; padding: 5px 10px; font-size: 0.9rem;" onclick="openRelatedGuide(${guide.id})">View Profile</button>
+                        </div>
+                    `;
+                    relatedGrid.appendChild(relatedCard);
+                });
+            } else {
+                relatedGrid.innerHTML = '<p>No other guides available at the moment.</p>';
+            }
+        }
+
+        function openRelatedGuide(guideId) {
+            const guide = guides.find(g => g.id == guideId);
+            if (guide) {
+                sessionStorage.setItem('currentGuide', JSON.stringify(guide));
+                window.location.reload();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadGuideProfile);
+    </script>
+</body>
+</html>

@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Odyssey - Trekking Adventures in the Himalayas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="light-mode">
+
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-logo">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-mountain"></i>
+                        <span>Nepal Odyssey</span>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="destinations.html" class="nav-link">Destinations <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="trekking.html">Trekking Regions</a></li>
+                            <li><a href="destinations.html">Popular Destinations</a></li>
+                            <li><a href="adventure.html">Adventure Sports</a></li>
+                            <li><a href="packages.html">All Packages</a></li>
+                            <li><a href="ebc.html">Everest Base Camp</a></li>
+                            <li><a href="abc.html">Annapurna Base Camp</a></li>
+                            <li><a href="langtang.html">Langtang Valley</a></li>
+                            <li><a href="customtrip.html">Custom Trip</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="blog.html" class="nav-link">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="gallery.html" class="nav-link">Gallery</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="about.html" class="nav-link">About <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="guides.html">Our Guides</a></li>
+                            <li><a href="sustainability.html">Sustainability</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="hamburger">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-slider" id="heroSlider">
+            <div class="slide active">
+                <video autoplay muted loop class="slide-video">
+                    <source src="videos/everest-trek.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="slide-content">
+                    <h1 class="hero-title">Discover the Majesty of Nepal</h1>
+                    <p class="hero-subtitle">Experience the world's highest peaks, ancient cultures, and breathtaking landscapes</p>
+                    <div class="hero-buttons">
+                        <a href="packages.html" class="btn btn-primary">Explore Treks</a>
+                        <a href="customtrip.html" class="btn btn-secondary">Custom Trip</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide">
+                <video autoplay muted loop class="slide-video">
+                    <source src="videos/annapurna-trek.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="slide-content">
+                    <h1 class="hero-title">Annapurna Sanctuary Trek</h1>
+                    <p class="hero-subtitle">Journey to the heart of the Himalayas through lush forests and traditional villages</p>
+                    <div class="hero-buttons">
+                        <a href="abc.html" class="btn btn-primary">View Details</a>
+                        <a href="packages.html" class="btn btn-secondary">All Packages</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide">
+                <video autoplay muted loop class="slide-video">
+                    <source src="videos/kathmandu-culture.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="slide-content">
+                    <h1 class="hero-title">Cultural Heritage of Kathmandu</h1>
+                    <p class="hero-subtitle">Explore ancient temples, palaces, and vibrant markets in the capital city</p>
+                    <div class="hero-buttons">
+                        <a href="ktm.html" class="btn btn-primary">City Tours</a>
+                        <a href="destinations.html" class="btn btn-secondary">More Destinations</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <button class="slider-btn prev" id="prevSlide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next" id="nextSlide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="slider-dots" id="sliderDots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <h2 class="section-title">Find Your Perfect Trek</h2>
+                <div class="search-box">
+                    <input type="text" id="trekSearch" placeholder="Search treks, destinations, regions...">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="filter-options">
+                    <div class="filter-group">
+                        <label for="difficultyFilter">Difficulty</label>
+                        <select id="difficultyFilter">
+                            <option value="all">All Levels</option>
+                            <option value="easy">Easy</option>
+                            <option value="moderate">Moderate</option>
+                            <option value="challenging">Challenging</option>
+                            <option value="strenuous">Strenuous</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="durationFilter">Duration</label>
+                        <select id="durationFilter">
+                            <option value="all">Any Duration</option>
+                            <option value="1-7">1-7 Days</option>
+                            <option value="8-14">8-14 Days</option>
+                            <option value="15-21">15-21 Days</option>
+                            <option value="22+">22+ Days</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="priceFilter">Max Price</label>
+                        <select id="priceFilter">
+                            <option value="all">Any Price</option>
+                            <option value="500">Under $500</option>
+                            <option value="1000">Under $1000</option>
+                            <option value="1500">Under $1500</option>
+                            <option value="2000">Under $2000</option>
+                            <option value="2500+">$2500+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="seasonFilter">Best Season</label>
+                        <select id="seasonFilter">
+                            <option value="all">All Seasons</option>
+                            <option value="spring">Spring (Mar-May)</option>
+                            <option value="autumn">Autumn (Sep-Nov)</option>
+                            <option value="winter">Winter (Dec-Feb)</option>
+                            <option value="summer">Summer (Jun-Aug)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+                    <button id="resetFilters" class="btn btn-secondary">Reset</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-treks">
+        <div class="container">
+            <h2 class="section-title">Featured Treks</h2>
+            <p class="section-subtitle">Our most popular Himalayan adventures</p>
+            <div class="treks-grid" id="treksGrid">
+                <!-- Treks will be loaded from JSON -->
+            </div>
+            <div class="view-all">
+                <a href="packages.html" class="btn btn-outline">View All Treks</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Destinations Section -->
+    <section class="popular" id="destination">
+        <div class="container">
+            <p class="section-subtitle">Uncover place</p>
+            <h2 class="section-title">Popular Destinations</h2>
+            <p class="section-text">
+                From the world's highest peaks to ancient cultural sites, Nepal offers diverse destinations that will captivate every traveler. Explore these iconic locations that showcase the natural beauty and rich heritage of the Himalayas.
+            </p>
+            <ul class="popular-list">
+                <li>
+                    <div class="popular-card">
+                        <figure class="card-img">
+                            <img src="https://images.unsplash.com/photo-1544735716-2f8e3bf5f383?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Everest Base Camp, Nepal" loading="lazy">
+                        </figure>
+                        <div class="card-content">
+                            <div class="card-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="card-subtitle">
+                                <a href="ebc.html">Everest Region</a>
+                            </p>
+                            <h3 class="card-title">
+                                <a href="ebc.html">Everest Base Camp</a>
+                            </h3>
+                            <p class="card-text">
+                                Trek to the foot of the world's highest mountain through Sherpa villages and breathtaking landscapes.
+                            </p>
+                            <a href="ebc.html" class="btn btn-outline read-more">Read More</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="popular-card">
+                        <figure class="card-img">
+                            <img src="https://images.unsplash.com/photo-1580509241350-c599189276c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Annapurna Circuit, Nepal" loading="lazy">
+                        </figure>
+                        <div class="card-content">
+                            <div class="card-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p class="card-subtitle">
+                                <a href="abc.html">Annapurna Region</a>
+                            </p>
+                            <h3 class="card-title">
+                                <a href="abc.html">Annapurna Circuit</a>
+                            </h3>
+                            <p class="card-text">
+                                Experience diverse landscapes from subtropical forests to high mountain passes on this classic trek.
+                            </p>
+                            <a href="abc.html" class="btn btn-outline read-more">Read More</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="popular-card">
+                        <figure class="card-img">
+                            <img src="https://images.unsplash.com/photo-1623157902907-3079a7e2030b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Patan Durbar Square, Nepal" loading="lazy">
+                        </figure>
+                        <div class="card-content">
+                            <div class="card-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="card-subtitle">
+                                <a href="ktm.html">Kathmandu Valley</a>
+                            </p>
+                            <h3 class="card-title">
+                                <a href="ktm.html">Patan Durbar Square</a>
+                            </h3>
+                            <p class="card-text">
+                                Explore ancient temples, palaces, and intricate woodwork in this UNESCO World Heritage Site.
+                            </p>
+                            <a href="ktm.html" class="btn btn-outline read-more">Read More</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div class="view-all">
+                <a href="destinations.html" class="btn btn-primary">More Destinations</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title">Your Himalayan Journey Starts Here</h2>
+            <p class="section-subtitle">Experience Nepal like never before with our expert guidance</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hiking"></i>
+                    </div>
+                    <h3>Unforgettable Adventures</h3>
+                    <p>Carefully crafted treks that take you beyond the ordinary, revealing hidden gems and authentic cultural experiences.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Local Expertise</h3>
+                    <p>Our Nepali guides share intimate knowledge of trails, culture, and traditions that enrich every step of your journey.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safety First</h3>
+                    <p>Comprehensive safety protocols, emergency plans, and well-maintained equipment ensure your peace of mind.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Community Connection</h3>
+                    <p>We directly support local communities through fair employment and sustainable tourism practices.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Breathtaking Routes</h3>
+                    <p>Access remote trails and stunning viewpoints that showcase Nepal's unparalleled natural beauty.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3>Personalized Service</h3>
+                    <p>From arrival to departure, we handle every detail so you can focus on the experience of a lifetime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <p class="section-subtitle">Photo Gallery</p>
+            <h2 class="section-title">Photo's From Travellers</h2>
+            <p class="section-text">
+                Get inspired by stunning photographs captured by fellow travelers during their Himalayan adventures. These images showcase the breathtaking beauty and unique experiences that await you in Nepal.
+            </p>
+            <ul class="gallery-list">
+                <li class="gallery-item">
+                    <figure class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Mountain sunrise view">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Everest Sunrise</h3>
+                                <p>View from Kala Patthar</p>
+                            </div>
+                        </div>
+                    </figure>
+                </li>
+                <li class="gallery-item">
+                    <figure class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1627647238169-1e13ce1ec68b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Traditional Nepali village">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Mountain Village</h3>
+                                <p>Traditional Sherpa settlement</p>
+                            </div>
+                        </div>
+                    </figure>
+                </li>
+                <li class="gallery-item">
+                    <figure class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1564507004663-b6dfb3c824d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Himalayan landscape">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Annapurna Range</h3>
+                                <p>View from Poon Hill</p>
+                            </div>
+                        </div>
+                    </figure>
+                </li>
+                <li class="gallery-item">
+                    <figure class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1580509241368-5b8e3f4d6b2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Buddhist monastery">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Tengboche Monastery</h3>
+                                <p>Spiritual heart of Khumbu</p>
+                            </div>
+                        </div>
+                    </figure>
+                </li>
+                <li class="gallery-item">
+                    <figure class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1623157902907-3079a7e2030b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Himalayan river">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3>Trishuli River</h3>
+                                <p>White water rafting adventure</p>
+                            </div>
+                        </div>
+                    </figure>
+                </li>
+            </ul>
+            <div class="view-all">
+                <a href="gallery.html" class="btn btn-primary">View Full Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Travelers Say</h2>
+            <div class="testimonials-slider" id="testimonialsSlider">
+                <div class="testimonial active">
+                    <div class="testimonial-content">
+                        <p>"The Everest Base Camp trek with Nepal Odyssey was the experience of a lifetime. Our guide was knowledgeable, the scenery breathtaking, and everything was perfectly organized."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Sarah Johnson">
+                            <div class="author-info">
+                                <h4>Sarah Johnson</h4>
+                                <span>Everest Base Camp Trek</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"I did the Annapurna Circuit with Nepal Odyssey and was blown away by the professionalism of the team. They took care of every detail, allowing me to fully immerse in the beauty of Nepal."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Michael Chen">
+                            <div class="author-info">
+                                <h4>Michael Chen</h4>
+                                <span>Annapurna Circuit Trek</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"As a solo female traveler, safety was my top priority. Nepal Odyssey provided an exceptional guide who made me feel secure while showing me the hidden gems of the Langtang Valley."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Emma Wilson">
+                            <div class="author-info">
+                                <h4>Emma Wilson</h4>
+                                <span>Langtang Valley Trek</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"The cultural insights provided by our guide transformed our trip from a simple trek to a profound cultural experience. We connected with local communities in ways we never imagined."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="David Rodriguez">
+                            <div class="author-info">
+                                <h4>David Rodriguez</h4>
+                                <span>Cultural Trek Experience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-controls">
+                <button class="testimonial-btn prev" id="prevTestimonial">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="testimonial-dots" id="testimonialDots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <button class="testimonial-btn next" id="nextTestimonial">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated on Nepal Treks</h2>
+                <p>Subscribe to our newsletter for trekking tips, special offers, and new routes</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <a href="index.html" class="logo">
+                            <i class="fas fa-mountain"></i>
+                            <span>Nepal Odyssey</span>
+                        </a>
+                    </div>
+                    <p>Your trusted partner for unforgettable Himalayan adventures since 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="trekking.html">Trekking</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Popular Treks</h3>
+                    <ul>
+                        <li><a href="ebc.html">Everest Base Camp</a></li>
+                        <li><a href="abc.html">Annapurna Base Camp</a></li>
+                        <li><a href="langtang.html">Langtang Valley</a></li>
+                        <li><a href="mardi.html">Mardi Himal</a></li>
+                        <li><a href="upmustang.html">Upper Mustang</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Thamel, Kathmandu, Nepal</li>
+                        <li><i class="fas fa-phone"></i> +977 1 1234567</li>
+                        <li><i class="fas fa-envelope"></i> info@nepalodyssey.com</li>
+                        <li><i class="fas fa-clock"></i> Sun-Fri: 9AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Nepal Odyssey. All rights reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JSON data for treks -->
+    <script type="application/json" id="treksData">
+        {
+            "treks": [
+                {
+                    "id": 1,
+                    "name": "Everest Base Camp Trek",
+                    "region": "Everest",
+                    "difficulty": "Challenging",
+                    "duration": "14 days",
+                    "price": 1450,
+                    "bestSeason": "Spring, Autumn",
+                    "image": "https://images.unsplash.com/photo-1544735716-2f8e3bf5f383?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    "description": "Trek to the foot of the world's highest mountain through Sherpa villages and breathtaking landscapes.",
+                    "highlights": ["Kala Patthar viewpoint", "Tengboche Monastery", "Namche Bazaar"]
+                },
+                {
+                    "id": 2,
+                    "name": "Annapurna Circuit",
+                    "region": "Annapurna",
+                    "difficulty": "Moderate",
+                    "duration": "18 days",
+                    "price": 1250,
+                    "bestSeason": "Spring, Autumn",
+                    "image": "https://images.unsplash.com/photo-1580509241350-c599189276c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    "description": "Experience diverse landscapes from subtropical forests to high mountain passes on this classic trek.",
+                    "highlights": ["Thorong La Pass", "Muktinath Temple", "Manang Valley"]
+                },
+                {
+                    "id": 3,
+                    "name": "Langtang Valley Trek",
+                    "region": "Langtang",
+                    "difficulty": "Moderate",
+                    "duration": "10 days",
+                    "price": 850,
+                    "bestSeason": "Spring, Autumn",
+                    "image": "https://images.unsplash.com/photo-1627647238169-1e13ce1ec68b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    "description": "A beautiful trek through the Langtang Valley with stunning mountain views and Tamang culture.",
+                    "highlights": ["Langtang National Park", "Kyanjin Gompa", "Tamang Heritage"]
+                },
+                {
+                    "id": 4,
+                    "name": "Manaslu Circuit Trek",
+                    "region": "Manaslu",
+                    "difficulty": "Challenging",
+                    "duration": "16 days",
+                    "price": 1350,
+                    "bestSeason": "Spring, Autumn",
+                    "image": "https://images.unsplash.com/photo-1564507004663-b6dfb3c824d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    "description": "A remote and culturally rich trek around the eighth highest mountain in the world.",
+                    "highlights": ["Larkya La Pass", "Tsum Valley", "Traditional Villages"]
+                },
+                {
+                    "id": 5,
+                    "name": "Upper Mustang Trek",
+                    "region": "Mustang",
+                    "difficulty": "Moderate",
+                    "duration": "14 days",
+                    "price": 1750,
+                    "bestSeason": "Spring, Autumn",
+                    "image": "https://images.unsplash.com/photo-1580509241368-5b8e3f4d6b2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    "description": "Explore the ancient kingdom of Mustang with its unique Tibetan culture and desert landscapes.",
+                    "highlights": ["Lo Manthang", "Cave Dwellings", "Tibetan Culture"]
+                },
+                {
+                    "id": 6,
+                    "name": "Mardi Himal Trek",
+                    "region": "Annapurna",
+                    "difficulty": "Moderate",
+                    "duration": "8 days",
+                    "price": 750,
+                    "bestSeason": "Spring, Autumn",
+                    "image": "https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    "description": "A relatively new trek offering spectacular views of the Annapurna range without the crowds.",
+                    "highlights": ["Mardi Himal Base Camp", "Forest Camp", "High Camp"]
+                },
+                {
+                    "id": 7,
+                    "name": "Kanchenjunga Base Camp",
+                    "region": "Kanchenjunga",
+                    "difficulty": "Strenuous",
+                    "duration": "22 days",
+                    "price": 1950,
+                    "bestSeason": "Spring, Autumn",
+                    "image": "https://images.unsplash.com/photo-1623157902907-3079a7e2030b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    "description": "A challenging trek to the base of the world's third highest mountain in a remote eastern region.",
+                    "highlights": ["North & South Base Camps", "Remote Villages", "Yalung Glacier"]
+                },
+                {
+                    "id": 8,
+                    "name": "Ghorepani Poon Hill Trek",
+                    "region": "Annapurna",
+                    "difficulty": "Easy",
+                    "duration": "5 days",
+                    "price": 450,
+                    "bestSeason": "All Year",
+                    "image": "https://images.unsplash.com/photo-1564507004663-b6dfb3c824d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    "description": "A short and scenic trek perfect for beginners with spectacular sunrise views over the Annapurna range.",
+                    "highlights": ["Poon Hill Sunrise", "Rhododendron Forests", "Ghandruk Village"]
+                },
+                {
+                    "id": 9,
+                    "name": "Rara Lake Trek",
+                    "region": "Western Nepal",
+                    "difficulty": "Moderate",
+                    "duration": "10 days",
+                    "price": 950,
+                    "bestSeason": "Spring, Autumn",
+                    "image": "https://images.unsplash.com/photo-1580509241368-5b8e3f4d6b2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    "description": "Journey to Nepal's largest lake set in the remote wilderness of western Nepal.",
+                    "highlights": ["Rara Lake", "Rara National Park", "Remote Wilderness"]
+                },
+                {
+                    "id": 10,
+                    "name": "Helambu Trek",
+                    "region": "Langtang",
+                    "difficulty": "Easy",
+                    "duration": "7 days",
+                    "price": 550,
+                    "bestSeason": "Spring, Autumn, Winter",
+                    "image": "https://images.unsplash.com/photo-1627647238169-1e13ce1ec68b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                    "description": "A culturally rich trek through Hyolmo villages with beautiful mountain scenery close to Kathmandu.",
+                    "highlights": ["Hyolmo Culture", "Scenic Valleys", "Easy Accessibility"]
+                }
+            ]
+        }
+    </script>
+
+    <script>
+        // Night Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            body.classList.toggle('dark-mode');
+            
+            const icon = themeToggle.querySelector('i');
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+            
+            // Save preference to localStorage
+            localStorage.setItem('theme', body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.remove('light-mode');
+            body.classList.add('dark-mode');
+            const icon = themeToggle.querySelector('i');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+
+        // Hero Video Slider
+        const heroSlider = document.getElementById('heroSlider');
+        const slides = heroSlider.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dots .dot');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+        
+        prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+        nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+        
+        // Auto-advance slides every 8 seconds
+        setInterval(() => showSlide(currentSlide + 1), 8000);
+        
+        // Testimonials Slider
+        const testimonialsSlider = document.getElementById('testimonialsSlider');
+        const testimonialSlides = testimonialsSlider.querySelectorAll('.testimonial');
+        const testimonialDots = document.querySelectorAll('.testimonial-dots .dot');
+        const prevTestimonialBtn = document.getElementById('prevTestimonial');
+        const nextTestimonialBtn = document.getElementById('nextTestimonial');
+        let currentTestimonial = 0;
+        
+        function showTestimonial(index) {
+            testimonialSlides.forEach(slide => slide.classList.remove('active'));
+            testimonialDots.forEach(dot => dot.classList.remove('active'));
+            
+            currentTestimonial = (index + testimonialSlides.length) % testimonialSlides.length;
+            testimonialSlides[currentTestimonial].classList.add('active');
+            testimonialDots[currentTestimonial].classList.add('active');
+        }
+        
+        prevTestimonialBtn.addEventListener('click', () => showTestimonial(currentTestimonial - 1));
+        nextTestimonialBtn.addEventListener('click', () => showTestimonial(currentTestimonial + 1));
+        
+        // Auto-advance testimonials every 6 seconds
+        setInterval(() => showTestimonial(currentTestimonial + 1), 6000);
+        
+        // Load Treks from JSON
+        const treksGrid = document.getElementById('treksGrid');
+        const treksData = JSON.parse(document.getElementById('treksData').textContent);
+        
+        function displayTreks(treks) {
+            treksGrid.innerHTML = '';
+            
+            treks.forEach(trek => {
+                const trekCard = document.createElement('div');
+                trekCard.className = 'trek-card';
+                trekCard.innerHTML = `
+                    <div class="trek-image">
+                        <img src="${trek.image}" alt="${trek.name}" loading="lazy">
+                        <div class="trek-overlay">
+                            <div class="trek-info">
+                                <span class="trek-difficulty ${trek.difficulty.toLowerCase()}">${trek.difficulty}</span>
+                                <span class="trek-duration">${trek.duration}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trek-content">
+                        <h3 class="trek-name">${trek.name}</h3>
+                        <p class="trek-region">${trek.region} Region</p>
+                        <p class="trek-description">${trek.description}</p>
+                        <div class="trek-highlights">
+                            ${trek.highlights.map(highlight => `<span class="highlight-tag">${highlight}</span>`).join('')}
+                        </div>
+                        <div class="trek-meta">
+                            <div class="trek-price">$${trek.price}</div>
+                            <div class="trek-season">Best: ${trek.bestSeason}</div>
+                        </div>
+                        <div class="trek-actions">
+                            <a href="#" class="btn btn-primary">View Details</a>
+                            <button class="btn btn-outline bookmark-btn">
+                                <i class="far fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                treksGrid.appendChild(trekCard);
+            });
+        }
+        
+        // Initial display of all treks
+        displayTreks(treksData.treks);
+        
+        // Trek Filtering Functionality
+        const searchInput = document.getElementById('trekSearch');
+        const difficultyFilter = document.getElementById('difficultyFilter');
+        const durationFilter = document.getElementById('durationFilter');
+        const priceFilter = document.getElementById('priceFilter');
+        const seasonFilter = document.getElementById('seasonFilter');
+        const applyFiltersBtn = document.getElementById('applyFilters');
+        const resetFiltersBtn = document.getElementById('resetFilters');
+        
+        function filterTreks() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const difficultyValue = difficultyFilter.value;
+            const durationValue = durationFilter.value;
+            const priceValue = priceFilter.value;
+            const seasonValue = seasonFilter.value;
+            
+            const filteredTreks = treksData.treks.filter(trek => {
+                // Search filter
+                const matchesSearch = trek.name.toLowerCase().includes(searchTerm) || 
+                                    trek.description.toLowerCase().includes(searchTerm) ||
+                                    trek.region.toLowerCase().includes(searchTerm);
+                
+                // Difficulty filter
+                const matchesDifficulty = difficultyValue === 'all' || trek.difficulty.toLowerCase() === difficultyValue;
+                
+                // Duration filter
+                let matchesDuration = true;
+                if (durationValue !== 'all') {
+                    const [min, max] = durationValue.split('-');
+                    if (max) {
+                        const trekDays = parseInt(trek.duration);
+                        matchesDuration = trekDays >= parseInt(min) && trekDays <= parseInt(max);
+                    } else {
+                        // For 22+ days
+                        const trekDays = parseInt(trek.duration);
+                        matchesDuration = trekDays >= 22;
+                    }
+                }
+                
+                // Price filter
+                let matchesPrice = true;
+                if (priceValue !== 'all') {
+                    if (priceValue === '2500+') {
+                        matchesPrice = trek.price >= 2500;
+                    } else {
+                        matchesPrice = trek.price <= parseInt(priceValue);
+                    }
+                }
+                
+                // Season filter
+                const matchesSeason = seasonValue === 'all' || 
+                                    trek.bestSeason.toLowerCase().includes(seasonValue);
+                
+                return matchesSearch && matchesDifficulty && matchesDuration && matchesPrice && matchesSeason;
+            });
+            
+            displayTreks(filteredTreks);
+        }
+        
+        applyFiltersBtn.addEventListener('click', filterTreks);
+        searchInput.addEventListener('input', filterTreks);
+        
+        resetFiltersBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            difficultyFilter.value = 'all';
+            durationFilter.value = 'all';
+            priceFilter.value = 'all';
+            seasonFilter.value = 'all';
+            displayTreks(treksData.treks);
+        });
+        
+        // Newsletter Form Submission
+        const newsletterForm = document.getElementById('newsletterForm');
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = newsletterForm.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with ${email}! You'll receive our latest trekking updates soon.`);
+            newsletterForm.reset();
+        });
+        
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

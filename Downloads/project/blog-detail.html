@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post - Nepal Odyssey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #10b981;
+            --accent: #f97316;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .logo i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin: 0 1rem;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .blog-post-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 120px 0 60px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .blog-post-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .blog-post-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+        
+        .blog-post-content {
+            padding: 3rem 0;
+        }
+        
+        .blog-post-image {
+            width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .blog-post-text {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .blog-post-text h2 {
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .blog-post-text h3 {
+            color: var(--dark);
+            margin: 1.5rem 0 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .blog-post-text p {
+            margin-bottom: 1rem;
+            color: #64748b;
+        }
+        
+        .blog-post-text ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        
+        .blog-post-text li {
+            margin-bottom: 0.5rem;
+            color: #64748b;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 2rem 0;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .related-posts {
+            padding: 2rem 0 5rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            color: var(--dark);
+        }
+        
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .related-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .related-image {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .related-content {
+            padding: 1rem;
+        }
+        
+        .related-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .blog-post-header h1 {
+                font-size: 2rem;
+            }
+            
+            .blog-post-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-mountain"></i>
+                    <span>Nepal Odyssey</span>
+                </a>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="destinations.html" class="nav-link">Destinations</a></li>
+                    <li class="nav-item"><a href="packages.html" class="nav-link">Packages</a></li>
+                    <li class="nav-item"><a href="guides.html" class="nav-link">Guides</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="blog-post-header">
+        <div class="container">
+            <h1 id="postTitle">Blog Post Title</h1>
+            <div class="blog-post-meta">
+                <span><i class="far fa-calendar"></i> <span id="postDate">Date</span></span>
+                <span><i class="far fa-clock"></i> <span id="postReadTime">Read Time</span></span>
+                <span><i class="fas fa-tag"></i> <span id="postCategory">Category</span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog-post-content">
+        <div class="container">
+            <div class="blog-post-image" id="postImage"></div>
+            <div class="blog-post-text" id="postContent">
+            </div>
+            <button class="btn" onclick="window.location.href='blog.html'">Back to Blog</button>
+        </div>
+    </section>
+
+    <section class="related-posts">
+        <div class="container">
+            <h2 class="section-title">Related Posts</h2>
+            <div class="related-grid" id="relatedPosts">
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 Nepal Odyssey. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const blogPosts = [
+            {
+                id: 1,
+                title: "Preparing for Everest Base Camp: A Complete Guide",
+                category: "trekking",
+                date: "March 15, 2023",
+                readTime: "8 min read",
+                image: "https://images.unsplash.com/photo-1544735716-2f4d584ddf55?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8ZXZlcmVzdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+                excerpt: "Everything you need to know before embarking on the journey to Everest Base Camp, from physical preparation to essential gear.",
+                fullContent: `
+                    <h2>Preparing for Everest Base Camp: A Complete Guide</h2>
+                    <p>Embarking on the Everest Base Camp trek is a dream for many adventure enthusiasts. This comprehensive guide will help you prepare for one of the most rewarding experiences of your life.</p>
+                    
+                    <h3>Physical Preparation</h3>
+                    <p>Start training at least 3-6 months before your trek. Focus on:</p>
+                    <ul>
+                        <li>Cardiovascular exercises (running, cycling, swimming)</li>
+                        <li>Strength training (especially legs and core)</li>
+                        <li>Hiking with a weighted backpack</li>
+                        <li>Stair climbing</li>
+                    </ul>
+                    
+                    <h3>Essential Gear Checklist</h3>
+                    <p>Proper gear is crucial for comfort and safety:</p>
+                    <ul>
+                        <li>Quality hiking boots (broken in)</li>
+                        <li>Layered clothing system</li>
+                        <li>Four-season sleeping bag</li>
+                        <li>Trekking poles</li>
+                        <li>Headlamp with extra batteries</li>
+                        <li>First aid kit</li>
+                    </ul>
+                    
+                    <h3>Acclimatization Strategy</h3>
+                    <p>Proper acclimatization is key to avoiding altitude sickness:</p>
+                    <ul>
+                        <li>Follow the "climb high, sleep low" principle</li>
+                        <li>Include rest days in Namche Bazaar and Dingboche</li>
+                        <li>Stay hydrated (3-4 liters daily)</li>
+                        <li>Listen to your body and communicate with your guide</li>
+                    </ul>
+                    
+                    <p>With proper preparation, the Everest Base Camp trek can be a safe and unforgettable adventure that will stay with you for a lifetime.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "Sherpa Culture and Traditions in the Himalayas",
+                category: "culture",
+                date: "February 28, 2023",
+                readTime: "6 min read",
+                image: "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dHJla2tpbmd8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60",
+                excerpt: "Discover the rich cultural heritage of the Sherpa people and their deep connection with the mountains.",
+                fullContent: `
+                    <h2>Sherpa Culture and Traditions in the Himalayas</h2>
+                    <p>The Sherpa people are an integral part of the Himalayan experience, known for their mountaineering expertise and rich cultural traditions.</p>
+                    
+                    <h3>Historical Background</h3>
+                    <p>Sherpas migrated from eastern Tibet to Nepal around 500 years ago. Their name literally means "people from the East." They settled in the Solu-Khumbu region and developed a unique culture adapted to high-altitude living.</p>
+                    
+                    <h3>Spiritual Beliefs</h3>
+                    <p>Sherpas practice Nyingmapa Buddhism, which blends Tibetan Buddhism with ancient animist beliefs. Key elements include:</p>
+                    <ul>
+                        <li>Mani stones and prayer flags</li>
+                        <li>Monasteries as community centers</li>
+                        <li>Respect for mountain deities</li>
+                        <li>Puja ceremonies before expeditions</li>
+                    </ul>
+                    
+                    <h3>Traditional Lifestyle</h3>
+                    <p>Traditional Sherpa life revolves around:</p>
+                    <ul>
+                        <li>Agriculture (potatoes, barley, buckwheat)</li>
+                        <li>Animal husbandry (yaks, dzos)</li>
+                        <li>Trading between Tibet and Nepal</li>
+                        <li>Mountaineering and trekking support</li>
+                    </ul>
+                    
+                    <h3>Modern Challenges</h3>
+                    <p>While tourism has brought economic benefits, it also presents challenges:</p>
+                    <ul>
+                        <li>Cultural preservation</li>
+                        <li>Environmental impact</li>
+                        <li>Education and career choices for younger generations</li>
+                        <li>Balancing tradition with modernization</li>
+                    </ul>
+                    
+                    <p>Understanding and respecting Sherpa culture enriches the Himalayan trekking experience and helps preserve this unique way of life.</p>
+                `
+            },
+            {
+                id: 3,
+                title: "Best Photography Spots in Annapurna Circuit",
+                category: "photography",
+                date: "February 15, 2023",
+                readTime: "5 min read",
+                image: "https://images.unsplash.com/photo-1464822759849-e41f5bc42673?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGhpbWFsYXlhbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+                excerpt: "Capture stunning Himalayan landscapes with our guide to the most photogenic locations along the Annapurna Circuit.",
+                fullContent: `
+                    <h2>Best Photography Spots in Annapurna Circuit</h2>
+                    <p>The Annapurna Circuit offers some of the most spectacular photography opportunities in the Himalayas. Here's where to capture the best shots.</p>
+                    
+                    <h3>Poon Hill Sunrise</h3>
+                    <p>Wake up early for the hike to Poon Hill (3,210m) to capture the stunning sunrise over the Annapurna and Dhaulagiri ranges. The golden light hitting the peaks is absolutely magical.</p>
+                    
+                    <h3>Thorong La Pass</h3>
+                    <p>At 5,416 meters, Thorong La offers panoramic views of the entire Annapurna massif. Capture the sense of achievement as trekkers cross this high pass.</p>
+                    
+                    <h3>Manang Valley</h3>
+                    <p>The traditional villages and ancient monasteries of Manang Valley provide excellent cultural photography opportunities. Don't miss the Braga Monastery with its stunning mountain backdrop.</p>
+                    
+                    <h3>Muktinath Temple</h3>
+                    <p>This sacred site for both Hindus and Buddhists offers unique architectural and cultural photography subjects. The eternal flame and 108 water spouts are particularly photogenic.</p>
+                    
+                    <h3>Photography Tips</h3>
+                    <ul>
+                        <li>Use a polarizing filter to reduce glare and enhance colors</li>
+                        <li>Carry extra batteries as cold drains them quickly</li>
+                        <li>Shoot in RAW format for better post-processing</li>
+                        <li>Include human elements for scale and storytelling</li>
+                        <li>Respect local customs when photographing people</li>
+                    </ul>
+                    
+                    <p>With these locations and tips, you'll return from the Annapurna Circuit with a portfolio of stunning Himalayan photographs.</p>
+                `
+            },
+            {
+                id: 4,
+                title: "Wildlife Encounters in Chitwan National Park",
+                category: "adventure",
+                date: "January 22, 2023",
+                readTime: "7 min read",
+                image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y2hpdHdhbiUyMGFuaW1hbHN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60",
+                excerpt: "Experience the incredible biodiversity of Nepal's lowlands with jungle safaris and wildlife spotting.",
+                fullContent: `
+                    <h2>Wildlife Encounters in Chitwan National Park</h2>
+                    <p>Chitwan National Park offers a completely different side of Nepal - a tropical paradise teeming with wildlife and natural beauty.</p>
+                    
+                    <h3>Jungle Safari Experience</h3>
+                    <p>Explore the park on elephant back, by jeep, or on foot with experienced guides. Each method offers unique perspectives on the park's diverse ecosystem.</p>
+                    
+                    <h3>Iconic Wildlife</h3>
+                    <p>Spot the endangered one-horned rhinoceros, Bengal tigers, sloth bears, and over 500 species of birds in their natural habitat.</p>
+                    
+                    <h3>Best Viewing Times</h3>
+                    <p>Early morning and late afternoon are ideal for wildlife spotting. The dry season (October-March) offers the best visibility and animal concentrations around water sources.</p>
+                    
+                    <h3>Cultural Experiences</h3>
+                    <p>Visit Tharu villages to learn about indigenous culture and traditional dance performances that depict wildlife and nature.</p>
+                `
+            },
+            {
+                id: 5,
+                title: "Monsoon Trekking: Challenges and Rewards",
+                category: "trekking",
+                date: "December 10, 2022",
+                readTime: "6 min read",
+                image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bW9uc29vbiUyMHRyZWtraW5nfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+                excerpt: "Discover why monsoon season trekking offers unique experiences with lush landscapes and fewer crowds.",
+                fullContent: `
+                    <h2>Monsoon Trekking: Challenges and Rewards</h2>
+                    <p>While monsoon season (June-August) presents challenges, it also offers unique rewards for adventurous trekkers willing to brave the rains.</p>
+                    
+                    <h3>Lush Landscapes</h3>
+                    <p>The hills come alive with vibrant green vegetation, blooming rhododendrons, and rushing waterfalls. The air is clear and the mountain views can be spectacular between rain showers.</p>
+                    
+                    <h3>Fewer Crowds</h3>
+                    <p>Experience popular trails with significantly fewer tourists. Tea houses are more available and you'll have more personal interactions with locals.</p>
+                    
+                    <h3>Essential Gear</h3>
+                    <p>Waterproof everything - from your backpack to your boots. Quick-dry clothing, rain covers, and waterproof bags for electronics are essential.</p>
+                    
+                    <h3>Recommended Routes</h3>
+                    <p>Upper Mustang and Dolpo regions lie in the rain shadow and receive minimal rainfall, making them ideal for monsoon trekking.</p>
+                `
+            },
+            {
+                id: 6,
+                title: "Traditional Nepali Cuisine: A Food Lover's Guide",
+                category: "culture",
+                date: "November 5, 2022",
+                readTime: "5 min read",
+                image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bmVwYWxpJTIwZm9vZHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+                excerpt: "Explore the diverse and flavorful world of Nepali cuisine, from street food to traditional dishes.",
+                fullContent: `
+                    <h2>Traditional Nepali Cuisine: A Food Lover's Guide</h2>
+                    <p>Nepali cuisine reflects the country's diverse geography and cultural influences, offering a unique culinary journey for every traveler.</p>
+                    
+                    <h3>Staple Dishes</h3>
+                    <p>Dal Bhat (lentil soup with rice) is the national dish, typically served with vegetable curry, pickles, and sometimes meat. Momos (dumplings) are another must-try favorite.</p>
+                    
+                    <h3>Regional Specialties</h3>
+                    <p>Each region offers unique dishes - Newari cuisine in Kathmandu Valley, Thakali food in the Mustang region, and Tibetan influences in the high mountains.</p>
+                    
+                    <h3>Street Food Delights</h3>
+                    <p>Explore local markets for chatpate, sel roti, and various fried snacks. Don't miss trying local teas and the potent tongba (millet beer) in the eastern hills.</p>
+                    
+                    <h3>Cooking Classes</h3>
+                    <p>Many places in Kathmandu and Pokhara offer cooking classes where you can learn to prepare traditional Nepali dishes to recreate at home.</p>
+                `
+            }
+        ];
+
+        function loadBlogPost() {
+            const postData = JSON.parse(sessionStorage.getItem('currentBlogPost'));
+            
+            if (postData) {
+                document.title = `${postData.title} - Nepal Odyssey`;
+                
+                document.getElementById('postTitle').textContent = postData.title;
+                document.getElementById('postDate').textContent = postData.date;
+                document.getElementById('postReadTime').textContent = postData.readTime;
+                document.getElementById('postCategory').textContent = postData.category.charAt(0).toUpperCase() + postData.category.slice(1);
+                document.getElementById('postImage').style.backgroundImage = `url('${postData.image}')`;
+
+                document.getElementById('postContent').innerHTML = postData.fullContent;
+            
+                loadRelatedPosts(postData.id, postData.category);
+            } else {
+                window.location.href = 'blog.html';
+            }
+        }
+
+        function loadRelatedPosts(currentPostId, category) {
+            const relatedPosts = blogPosts
+                .filter(post => post.id !== currentPostId && post.category === category)
+                .slice(0, 3);
+            
+            const relatedGrid = document.getElementById('relatedPosts');
+            
+            if (relatedPosts.length > 0) {
+                relatedPosts.forEach(post => {
+                    const relatedCard = document.createElement('div');
+                    relatedCard.className = 'related-card';
+                    relatedCard.innerHTML = `
+                        <div class="related-image" style="background-image: url('${post.image}')"></div>
+                        <div class="related-content">
+                            <h3 class="related-title">${post.title}</h3>
+                            <p>${post.excerpt}</p>
+                            <button class="btn" style="margin: 1rem 0 0; padding: 5px 10px; font-size: 0.9rem;" onclick="openRelatedPost(${post.id})">Read More</button>
+                        </div>
+                    `;
+                    relatedGrid.appendChild(relatedCard);
+                });
+            } else {
+                relatedGrid.innerHTML = '<p>No related posts found.</p>';
+            }
+        }
+
+        function openRelatedPost(postId) {
+            const post = blogPosts.find(p => p.id == postId);
+            if (post) {
+                sessionStorage.setItem('currentBlogPost', JSON.stringify(post));
+                window.location.reload();
+            }
+        }
+        document.addEventListener('DOMContentLoaded', loadBlogPost);
+    </script>
+</body>
+</html>

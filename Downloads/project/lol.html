@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Odyssey - Trekking Adventures in the Himalayas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional CSS for login modal and left-aligned hero text */
+        .hero .slide-content {
+            text-align: left;
+            align-items: flex-start;
+        }
+        
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .login-modal.active {
+            display: flex;
+        }
+        
+        .login-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #007bff, #0056b3);
+        }
+        
+        .login-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .login-header h2 {
+            margin: 0;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .close-login {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+        
+        .close-login:hover {
+            color: #333;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+            outline: none;
+        }
+        
+        .form-group .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 40px;
+            color: #999;
+        }
+        
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 14px;
+            align-items: center;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember-me input {
+            margin-right: 8px;
+        }
+        
+        .forgot-password {
+            color: #007bff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .forgot-password:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        
+        .login-btn {
+            background: linear-gradient(90deg, #007bff, #0056b3);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .login-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .register-link {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .register-link a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .register-link a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        
+        .login-btn-nav {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            margin-left: 10px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .login-btn-nav:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+        
+        .login-success {
+            color: #2ecc71;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+        
+        .user-profile {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin-left: 10px;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .logout-btn:hover {
+            color: #333;
+        }
+        
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .register-modal {
+            display: none;
+        }
+        
+        .register-modal.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-logo">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-mountain"></i>
+                        <span>Nepal Odyssey</span>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="destinations.html" class="nav-link">Destinations <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="trekking.html">Trekking Regions</a></li>
+                            <li><a href="destinations.html">Popular Destinations</a></li>
+                            <li><a href="adventure.html">Adventure Sports</a></li>
+                            <li><a href="packages.html">All Packages</a></li>
+                            <li><a href="ebc.html">Everest Base Camp</a></li>
+                            <li><a href="abc.html">Annapurna Base Camp</a></li>
+                            <li><a href="langtang.html">Langtang Valley</a></li>
+                            <li><a href="customtrip.html">Custom Trip</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="blog.html" class="nav-link">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="gallery.html" class="nav-link">Gallery</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="about.html" class="nav-link">About <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="guides.html">Our Guides</a></li>
+                            <li><a href="sustainability.html">Sustainability</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="user-profile" id="userProfile">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <span class="user-name" id="userName">User</span>
+                        <button class="logout-btn" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                    <button class="login-btn-nav" id="loginBtn">
+                        <i class="fas fa-user"></i> Login
+                    </button>
+                    <div class="hamburger">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>Login to Your Account</h2>
+                <button class="close-login" id="closeLogin">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                    <i class="fas fa-envelope input-icon"></i>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                    <i class="fas fa-lock input-icon"></i>
+                </div>
+                <div class="login-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+                <div class="login-error" id="loginError">
+                    Invalid email or password. Please try again.
+                </div>
+                <div class="login-success" id="loginSuccess">
+                    Login successful! Redirecting...
+                </div>
+                <button type="submit" class="login-btn" id="loginSubmitBtn">
+                    <span id="loginBtnText">Login</span>
+                    <div class="loading-spinner" id="loginSpinner"></div>
+                </button>
+                <div class="register-link">
+                    Don't have an account? <a href="#" id="showRegister">Register</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="login-modal register-modal" id="registerModal">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>Create an Account</h2>
+                <button class="close-login" id="closeRegister">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="login-form" id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" placeholder="Enter your full name" required>
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email" required>
+                    <i class="fas fa-envelope input-icon"></i>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="Create a password" required>
+                    <i class="fas fa-lock input-icon"></i>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm your password" required>
+                    <i class="fas fa-lock input-icon"></i>
+                </div>
+                <div class="login-error" id="registerError">
+                    There was an error creating your account. Please try again.
+                </div>
+                <div class="login-success" id="registerSuccess">
+                    Account created successfully! You can now login.
+                </div>
+                <button type="submit" class="login-btn" id="registerSubmitBtn">
+                    <span id="registerBtnText">Create Account</span>
+                    <div class="loading-spinner" id="registerSpinner"></div>
+                </button>
+                <div class="register-link">
+                    Already have an account? <a href="#" id="showLogin">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Rest of the page content remains the same -->
+    <section class="hero">
+        <div class="hero-slider" id="heroSlider">
+            <div class="slide active">
+                <video autoplay muted loop class="slide-video">
+                    <source src="videos/everest-trek.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="slide-content">
+                    <h1 class="hero-title">Discover the Majesty of Nepal</h1>
+                    <p class="hero-subtitle">Experience the world's highest peaks, ancient cultures, and breathtaking landscapes</p>
+                    <div class="hero-buttons">
+                        <a href="packages.html" class="btn btn-primary">Explore Treks</a>
+                        <a href="customtrip.html" class="btn btn-secondary">Custom Trip</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide">
+                <video autoplay muted loop class="slide-video">
+                    <source src="videos/annapurna-trek.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="slide-content">
+                    <h1 class="hero-title">Annapurna Sanctuary Trek</h1>
+                    <p class="hero-subtitle">Journey to the heart of the Himalayas through lush forests and traditional villages</p>
+                    <div class="hero-buttons">
+                        <a href="abc.html" class="btn btn-primary">View Details</a>
+                        <a href="packages.html" class="btn btn-secondary">All Packages</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide">
+                <video autoplay muted loop class="slide-video">
+                    <source src="videos/kathmandu-culture.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="slide-content">
+                    <h1 class="hero-title">Cultural Heritage of Kathmandu</h1>
+                    <p class="hero-subtitle">Explore ancient temples, palaces, and vibrant markets in the capital city</p>
+                    <div class="hero-buttons">
+                        <a href="ktm.html" class="btn btn-primary">City Tours</a>
+                        <a href="destinations.html" class="btn btn-secondary">More Destinations</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <button class="slider-btn prev" id="prevSlide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next" id="nextSlide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="slider-dots" id="sliderDots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <!-- Rest of the page content remains the same -->
+    <!-- ... -->
+
+    <script>
+        // Database simulation using localStorage
+        const USERS_KEY = 'nepalOdysseyUsers';
+        
+        // Initialize users in localStorage if not exists
+        function initializeUsers() {
+            if (!localStorage.getItem(USERS_KEY)) {
+                const defaultUsers = [
+                    { id: 1, name: 'Demo User', email: 'demo@nepalodyssey.com', password: 'password123' }
+                ];
+                localStorage.setItem(USERS_KEY, JSON.stringify(defaultUsers));
+            }
+        }
+        
+        // Get all users from localStorage
+        function getUsers() {
+            return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+        }
+        
+        // Save users to localStorage
+        function saveUsers(users) {
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        }
+        
+        // Find user by email
+        function findUserByEmail(email) {
+            const users = getUsers();
+            return users.find(user => user.email === email);
+        }
+        
+        // Add new user
+        function addUser(name, email, password) {
+            const users = getUsers();
+            const newUser = {
+                id: Date.now(),
+                name,
+                email,
+                password
+            };
+            users.push(newUser);
+            saveUsers(users);
+            return newUser;
+        }
+        
+        // Check if user is logged in
+        function isLoggedIn() {
+            return localStorage.getItem('currentUser') !== null;
+        }
+        
+        // Get current user
+        function getCurrentUser() {
+            const userData = localStorage.getItem('currentUser');
+            return userData ? JSON.parse(userData) : null;
+        }
+        
+        // Set current user
+        function setCurrentUser(user) {
+            localStorage.setItem('currentUser', JSON.stringify(user));
+        }
+        
+        // Remove current user (logout)
+        function removeCurrentUser() {
+            localStorage.removeItem('currentUser');
+        }
+        
+        // Update UI based on login status
+        function updateUIForLoginStatus() {
+            const loginBtn = document.getElementById('loginBtn');
+            const userProfile = document.getElementById('userProfile');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+            
+            if (isLoggedIn()) {
+                const user = getCurrentUser();
+                loginBtn.style.display = 'none';
+                userProfile.style.display = 'flex';
+                userAvatar.textContent = user.name.charAt(0).toUpperCase();
+                userName.textContent = user.name;
+            } else {
+                loginBtn.style.display = 'flex';
+                userProfile.style.display = 'none';
+            }
+        }
+        
+        // Login Modal Functionality
+        const loginBtn = document.getElementById('loginBtn');
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const closeLogin = document.getElementById('closeLogin');
+        const closeRegister = document.getElementById('closeRegister');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const showRegister = document.getElementById('showRegister');
+        const showLogin = document.getElementById('showLogin');
+        const loginError = document.getElementById('loginError');
+        const loginSuccess = document.getElementById('loginSuccess');
+        const registerError = document.getElementById('registerError');
+        const registerSuccess = document.getElementById('registerSuccess');
+        const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+        const loginBtnText = document.getElementById('loginBtnText');
+        const loginSpinner = document.getElementById('loginSpinner');
+        const registerSubmitBtn = document.getElementById('registerSubmitBtn');
+        const registerBtnText = document.getElementById('registerBtnText');
+        const registerSpinner = document.getElementById('registerSpinner');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        // Initialize the app
+        function initApp() {
+            initializeUsers();
+            updateUIForLoginStatus();
+        }
+        
+        // Show login modal
+        loginBtn.addEventListener('click', () => {
+            loginModal.classList.add('active');
+            hideMessages();
+        });
+        
+        // Close login modal
+        closeLogin.addEventListener('click', () => {
+            loginModal.classList.remove('active');
+            hideMessages();
+            loginForm.reset();
+        });
+        
+        // Close register modal
+        closeRegister.addEventListener('click', () => {
+            registerModal.classList.remove('active');
+            hideMessages();
+            registerForm.reset();
+        });
+        
+        // Show register modal
+        showRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.classList.remove('active');
+            registerModal.classList.add('active');
+            hideMessages();
+        });
+        
+        // Show login modal from register
+        showLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerModal.classList.remove('active');
+            loginModal.classList.add('active');
+            hideMessages();
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.classList.remove('active');
+                hideMessages();
+                loginForm.reset();
+            }
+            if (e.target === registerModal) {
+                registerModal.classList.remove('active');
+                hideMessages();
+                registerForm.reset();
+            }
+        });
+        
+        // Hide all messages
+        function hideMessages() {
+            loginError.style.display = 'none';
+            loginSuccess.style.display = 'none';
+            registerError.style.display = 'none';
+            registerSuccess.style.display = 'none';
+        }
+        
+        // Show loading state for login
+        function showLoginLoading() {
+            loginBtnText.style.display = 'none';
+            loginSpinner.style.display = 'block';
+            loginSubmitBtn.disabled = true;
+        }
+        
+        // Hide loading state for login
+        function hideLoginLoading() {
+            loginBtnText.style.display = 'block';
+            loginSpinner.style.display = 'none';
+            loginSubmitBtn.disabled = false;
+        }
+        
+        // Show loading state for register
+        function showRegisterLoading() {
+            registerBtnText.style.display = 'none';
+            registerSpinner.style.display = 'block';
+            registerSubmitBtn.disabled = true;
+        }
+        
+        // Hide loading state for register
+        function hideRegisterLoading() {
+            registerBtnText.style.display = 'block';
+            registerSpinner.style.display = 'none';
+            registerSubmitBtn.disabled = false;
+        }
+        
+        // Login form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            hideMessages();
+            showLoginLoading();
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                const user = findUserByEmail(email);
+                
+                if (user && user.password === password) {
+                    setCurrentUser(user);
+                    loginSuccess.style.display = 'block';
+                    
+                    // Redirect after successful login
+                    setTimeout(() => {
+                        loginModal.classList.remove('active');
+                        updateUIForLoginStatus();
+                        loginForm.reset();
+                        hideLoginLoading();
+                    }, 1500);
+                } else {
+                    loginError.style.display = 'block';
+                    hideLoginLoading();
+                }
+            }, 1500);
+        });
+        
+        // Register form submission
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            hideMessages();
+            
+            // Validation
+            if (password !== confirmPassword) {
+                registerError.textContent = 'Passwords do not match.';
+                registerError.style.display = 'block';
+                return;
+            }
+            
+            if (findUserByEmail(email)) {
+                registerError.textContent = 'An account with this email already exists.';
+                registerError.style.display = 'block';
+                return;
+            }
+            
+            showRegisterLoading();
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                addUser(name, email, password);
+                registerSuccess.style.display = 'block';
+                
+                // Show login form after successful registration
+                setTimeout(() => {
+                    registerModal.classList.remove('active');
+                    loginModal.classList.add('active');
+                    registerForm.reset();
+                    hideRegisterLoading();
+                }, 1500);
+            }, 1500);
+        });
+        
+        // Logout functionality
+        logoutBtn.addEventListener('click', () => {
+            removeCurrentUser();
+            updateUIForLoginStatus();
+        });
+        
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+        
+        // Hero Video Slider
+        const heroSlider = document.getElementById('heroSlider');
+        const slides = heroSlider.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dots .dot');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+        
+        prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+        nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+        
+        // Auto-advance slides every 8 seconds
+        setInterval(() => showSlide(currentSlide + 1), 8000);
+        
+        // Testimonials Slider
+        const testimonialsSlider = document.getElementById('testimonialsSlider');
+        const testimonialSlides = testimonialsSlider.querySelectorAll('.testimonial');
+        const testimonialDots = document.querySelectorAll('.testimonial-dots .dot');
+        const prevTestimonialBtn = document.getElementById('prevTestimonial');
+        const nextTestimonialBtn = document.getElementById('nextTestimonial');
+        let currentTestimonial = 0;
+        
+        function showTestimonial(index) {
+            testimonialSlides.forEach(slide => slide.classList.remove('active'));
+            testimonialDots.forEach(dot => dot.classList.remove('active'));
+            
+            currentTestimonial = (index + testimonialSlides.length) % testimonialSlides.length;
+            testimonialSlides[currentTestimonial].classList.add('active');
+            testimonialDots[currentTestimonial].classList.add('active');
+        }
+        
+        prevTestimonialBtn.addEventListener('click', () => showTestimonial(currentTestimonial - 1));
+        nextTestimonialBtn.addEventListener('click', () => showTestimonial(currentTestimonial + 1));
+        
+        // Auto-advance testimonials every 6 seconds
+        setInterval(() => showTestimonial(currentTestimonial + 1), 6000);
+        
+        // Load Treks from JSON
+        const treksGrid = document.getElementById('treksGrid');
+        const treksData = JSON.parse(document.getElementById('treksData').textContent);
+        
+        function displayTreks(treks) {
+            treksGrid.innerHTML = '';
+            
+            treks.forEach(trek => {
+                const trekCard = document.createElement('div');
+                trekCard.className = 'trek-card';
+                trekCard.innerHTML = `
+                    <div class="trek-image">
+                        <img src="${trek.image}" alt="${trek.name}" loading="lazy">
+                        <div class="trek-overlay">
+                            <div class="trek-info">
+                                <span class="trek-difficulty ${trek.difficulty.toLowerCase()}">${trek.difficulty}</span>
+                                <span class="trek-duration">${trek.duration}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trek-content">
+                        <h3 class="trek-name">${trek.name}</h3>
+                        <p class="trek-region">${trek.region} Region</p>
+                        <p class="trek-description">${trek.description}</p>
+                        <div class="trek-highlights">
+                            ${trek.highlights.map(highlight => `<span class="highlight-tag">${highlight}</span>`).join('')}
+                        </div>
+                        <div class="trek-meta">
+                            <div class="trek-price">$${trek.price}</div>
+                            <div class="trek-season">Best: ${trek.bestSeason}</div>
+                        </div>
+                        <div class="trek-actions">
+                            <a href="#" class="btn btn-primary">View Details</a>
+                            <button class="btn btn-outline bookmark-btn">
+                                <i class="far fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                treksGrid.appendChild(trekCard);
+            });
+        }
+        
+        // Initial display of all treks
+        displayTreks(treksData.treks);
+        
+        // Trek Filtering Functionality
+        const searchInput = document.getElementById('trekSearch');
+        const difficultyFilter = document.getElementById('difficultyFilter');
+        const durationFilter = document.getElementById('durationFilter');
+        const priceFilter = document.getElementById('priceFilter');
+        const seasonFilter = document.getElementById('seasonFilter');
+        const applyFiltersBtn = document.getElementById('applyFilters');
+        const resetFiltersBtn = document.getElementById('resetFilters');
+        
+        function filterTreks() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const difficultyValue = difficultyFilter.value;
+            const durationValue = durationFilter.value;
+            const priceValue = priceFilter.value;
+            const seasonValue = seasonFilter.value;
+            
+            const filteredTreks = treksData.treks.filter(trek => {
+                // Search filter
+                const matchesSearch = trek.name.toLowerCase().includes(searchTerm) || 
+                                    trek.description.toLowerCase().includes(searchTerm) ||
+                                    trek.region.toLowerCase().includes(searchTerm);
+                
+                // Difficulty filter
+                const matchesDifficulty = difficultyValue === 'all' || trek.difficulty.toLowerCase() === difficultyValue;
+                
+                // Duration filter
+                let matchesDuration = true;
+                if (durationValue !== 'all') {
+                    const [min, max] = durationValue.split('-');
+                    if (max) {
+                        const trekDays = parseInt(trek.duration);
+                        matchesDuration = trekDays >= parseInt(min) && trekDays <= parseInt(max);
+                    } else {
+                        // For 22+ days
+                        const trekDays = parseInt(trek.duration);
+                        matchesDuration = trekDays >= 22;
+                    }
+                }
+                
+                // Price filter
+                let matchesPrice = true;
+                if (priceValue !== 'all') {
+                    if (priceValue === '2500+') {
+                        matchesPrice = trek.price >= 2500;
+                    } else {
+                        matchesPrice = trek.price <= parseInt(priceValue);
+                    }
+                }
+                
+                // Season filter
+                const matchesSeason = seasonValue === 'all' || 
+                                    trek.bestSeason.toLowerCase().includes(seasonValue);
+                
+                return matchesSearch && matchesDifficulty && matchesDuration && matchesPrice && matchesSeason;
+            });
+            
+            displayTreks(filteredTreks);
+        }
+        
+        applyFiltersBtn.addEventListener('click', filterTreks);
+        searchInput.addEventListener('input', filterTreks);
+        
+        resetFiltersBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            difficultyFilter.value = 'all';
+            durationFilter.value = 'all';
+            priceFilter.value = 'all';
+            seasonFilter.value = 'all';
+            displayTreks(treksData.treks);
+        });
+        
+        // Newsletter Form Submission
+        const newsletterForm = document.getElementById('newsletterForm');
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = newsletterForm.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with ${email}! You'll receive our latest trekking updates soon.`);
+            newsletterForm.reset();
+        });
+        
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
